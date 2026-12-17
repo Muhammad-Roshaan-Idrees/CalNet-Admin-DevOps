@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+.vscode/*
+.idea/
+# Kubernetes secrets with real values stay local; commit only *.example.yaml
+k8s/*secret*.yaml
+!k8s/*secret*.example.yaml
