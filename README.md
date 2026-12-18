@@ -11,7 +11,7 @@ Each row is a task from the Phase 2 guide. The status is updated in the same pul
 | Guide task | What it needs | Branch | Owner | Status |
 | --- | --- | --- | --- | --- |
 | 2.1 Repository | Public repo, `/src` `/docker` `/k8s` `/.github/workflows` `/monitoring`, protected `main`, no secrets in git | `main` | Roshaan | Done (repo and layout); branch protection set in GitHub settings |
-| 2.2 Docker | Multi-stage Dockerfile, non-root user, Compose, health and metrics endpoints, image on ghcr.io tagged `latest` + short SHA | `feature/docker` | Haroon | In progress (local build and runtime verified; registry, screenshots, and PR pending) |
+| 2.2 Docker | Multi-stage Dockerfile, non-root user, Compose, health and metrics endpoints, image on ghcr.io tagged `latest` + short SHA | `feature/docker` | Haroon | In progress (public image and screenshots verified; PR review and merge pending) |
 | 2.3 Kubernetes | Deployment with probes, Service / Ingress, ConfigMap, Secret | `feature/k8s` | Roshaan | Pending |
 | 2.4 CI/CD | `cicd.yml`: lint → test → build → Trivy scan → push → deploy | `feature/cicd` | Roshaan | Pending |
 | 2.5 Live verification | Version shown in the UI and on `GET /health`, changed to `v1.0.1 - Live Change Verified` live | `feature/docker`, `feature/cicd` | Haroon, Roshaan | Pending |
@@ -55,6 +55,8 @@ docker compose --env-file src/admin/.env up --build
 ```
 
 Compose publishes port 8080 by default. If it is occupied, set `HOST_PORT` to another available host port (for example, 8082) before running Compose. Never commit `.env` files.
+
+The public image is `ghcr.io/muhammad-roshaan-idrees/calnet-admin-devops`, tagged `latest` and `f29b649`.
 
 ### Deploy to Kubernetes
 
@@ -117,8 +119,8 @@ Saved in `docs/screenshots/` as each task is finished:
 | 2 | Branch protection rule on `main` | 2.1 |
 | 3 | A merged pull request with an approving review | 2.1 |
 | 4 | Repository secrets page (names only) | 2.1 |
-| 5 | `docker compose up --build` running, and the panel in the browser | 2.2 |
-| 6 | Image on ghcr.io with `latest` and short-SHA tags | 2.2 |
+| 5 | `05-docker-compose.jpeg` — Compose build running with the panel in the browser | 2.2 |
+| 6 | `06-ghcr-tags.jpeg` — public GHCR image with `latest` and short-SHA tags | 2.2 |
 | 7 | `kubectl get pods,svc,ingress` and the panel on its public URL | 2.3 |
 | 8 | GitHub Actions run with every stage green | 2.4 |
 | 9 | Trivy scan results | 2.4 |
