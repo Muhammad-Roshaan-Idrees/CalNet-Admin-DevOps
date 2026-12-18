@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: calnet-admin
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: calnet-admin
+  template:
+    metadata:
+      labels:
+        app: calnet-admin
+    spec:
+      containers:
+        - name: admin
+          image: ghcr.io/muhammad-roshaan-idrees/calnet-admin-devops:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: calnet-config
+            - secretRef:
+                name: calnet-secret
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
