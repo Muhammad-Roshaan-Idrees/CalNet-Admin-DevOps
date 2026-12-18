@@ -11,7 +11,7 @@ Each row is a task from the Phase 2 guide. The status is updated in the same pul
 | Guide task | What it needs | Branch | Owner | Status |
 | --- | --- | --- | --- | --- |
 | 2.1 Repository | Public repo, `/src` `/docker` `/k8s` `/.github/workflows` `/monitoring`, protected `main`, no secrets in git | `main` | Roshaan | Done (repo and layout); branch protection set in GitHub settings |
-| 2.2 Docker | Multi-stage Dockerfile, non-root user, `docker-compose.yml`, image on ghcr.io tagged `latest` + short SHA | `feature/docker` | Haroon | Pending |
+| 2.2 Docker | Multi-stage Dockerfile, non-root user, Compose, health and metrics endpoints, image on ghcr.io tagged `latest` + short SHA | `feature/docker` | Haroon | In progress (local build and runtime verified; registry, screenshots, and PR pending) |
 | 2.3 Kubernetes | Deployment with probes, Service / Ingress, ConfigMap, Secret | `feature/k8s` | Roshaan | Pending |
 | 2.4 CI/CD | `cicd.yml`: lint → test → build → Trivy scan → push → deploy | `feature/cicd` | Roshaan | Pending |
 | 2.5 Live verification | Version shown in the UI and on `GET /health`, changed to `v1.0.1 - Live Change Verified` live | `feature/docker`, `feature/cicd` | Haroon, Roshaan | Pending |
@@ -48,7 +48,13 @@ Sign in with a CalNet account that is on the admin team. Everyone else is refuse
 
 ### Run with Docker
 
-Added by `feature/docker`: `docker compose up --build`.
+From the repository root, build and run with the app's local Supabase config:
+
+```bash
+docker compose --env-file src/admin/.env up --build
+```
+
+Compose publishes port 8080 by default. If it is occupied, set `HOST_PORT` to another available host port (for example, 8082) before running Compose. Never commit `.env` files.
 
 ### Deploy to Kubernetes
 
@@ -62,9 +68,9 @@ The container added in `feature/docker` serves the built site and two operationa
 
 | Method | Path | Returns | Status |
 | --- | --- | --- | --- |
-| GET | `/` | The admin panel | Pending (`feature/docker`) |
-| GET | `/health` | JSON with status and app version, used by Kubernetes probes and the live verification | Pending (`feature/docker`) |
-| GET | `/metrics` | Prometheus metrics: request totals, latency, error counts | Pending (`feature/docker`) |
+| GET | `/` | The admin panel | Verified locally |
+| GET | `/health` | JSON with status and app version, used by Kubernetes probes and the live verification | Verified locally |
+| GET | `/metrics` | Prometheus text metrics for request totals and 5xx errors | Verified locally |
 
 ## Architecture
 
