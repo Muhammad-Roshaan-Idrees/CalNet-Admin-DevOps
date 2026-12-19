@@ -136,3 +136,4 @@ Saved in `docs/screenshots/` as each task is finished:
 | Muhammad Roshaan Idrees (lead) | Repository setup, Kubernetes, CI/CD pipeline and live verification, architecture diagram, documentation |
 | Haroon Abbas | Docker: multi-stage image, non-root runtime, docker-compose, `/health` and `/metrics` server, version display |
 | Muhammad Waqas | Observability: Prometheus, Loki + Promtail, Grafana dashboard, alert rule |
+-----------------------------------------------------------------------------------------
