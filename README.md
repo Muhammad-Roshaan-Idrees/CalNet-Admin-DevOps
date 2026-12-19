@@ -1,6 +1,6 @@
 # CalNet Admin – DevOps (Phase 2 MVP)
 
-The CalNet admin panel, delivered with Docker, Kubernetes, a GitHub Actions CI/CD pipeline and Prometheus / Grafana / Loki monitoring, for DevOps Project Phase 2.
+The CalNet admin panel is being prepared for the Phase 2 MVP using Docker, Kubernetes, GitHub Actions CI/CD, and Prometheus / Grafana / Loki monitoring.
 
 CalNet is a nutrition and fitness app. Its admin panel lets admins manage users, the food and exercise catalogues, app releases, site settings and the admin team, and review every change in an activity log. The panel's data lives in Supabase; the database rules are kept in the main [CalNet repo](https://github.com/Muhammad-Roshaan-Idrees/CalNet).
 
@@ -10,13 +10,25 @@ Each row is a task from the Phase 2 guide. The status is updated in the same pul
 
 | Guide task | What it needs | Branch | Owner | Status |
 | --- | --- | --- | --- | --- |
-| 2.1 Repository | Public repo, `/src` `/docker` `/k8s` `/.github/workflows` `/monitoring`, protected `main`, no secrets in git | `main` | Roshaan | Done (repo and layout); branch protection set in GitHub settings |
-| 2.2 Docker | Multi-stage Dockerfile, non-root user, Compose, health and metrics endpoints, image on ghcr.io tagged `latest` + short SHA | `feature/docker` | Haroon | In progress (public image and screenshots verified; PR review and merge pending) |
+| 2.1 Repository | Public repo, required folders, protected `main`, reviewed PRs, and secret hygiene | `main` | Roshaan | Mostly complete: public repo, folder structure, and 1-approval PR protection verified; Actions secrets and secret-scanning settings still need owner confirmation |
+| 2.2 Docker | Multi-stage Dockerfile, non-root user, Compose, health and metrics endpoints, image on ghcr.io tagged `latest` + short SHA | `feature/docker` | Haroon | Docker implementation/evidence complete; PR #2 approved and merged. Image tags are public and pullable; automated publishing remains pending Task 2.4 |
 | 2.3 Kubernetes | Deployment with probes, Service / Ingress, ConfigMap, Secret | `feature/k8s` | Roshaan | Pending |
 | 2.4 CI/CD | `cicd.yml`: lint → test → build → Trivy scan → push → deploy | `feature/cicd` | Roshaan | Pending |
 | 2.5 Live verification | Version shown in the UI and on `GET /health`, changed to `v1.0.1 - Live Change Verified` live | `feature/docker`, `feature/cicd` | Haroon, Roshaan | Pending |
 | 2.6 Observability | `/metrics`, Prometheus, Loki + Promtail, Grafana dashboard, 5xx alert rule | `feature/monitoring` | Waqas | Pending |
 | Deliverables | Live URL, Grafana link or JSON + screenshots, architecture diagram, demo video, this README | `feature/docs` | Roshaan | In progress |
+
+### Task 2.1–2.2 checklist audit
+
+| Requirement | Status and evidence |
+| --- | --- |
+| Public repository and required folders | Verified. `/src`, `/docker`, `/k8s`, `/.github/workflows`, and `/monitoring` exist. Kubernetes manifests (Task 2.3), workflow (Task 2.4), and monitoring configs (Task 2.6) are not present yet. |
+| Protected `main` and reviewed PR workflow | Verified: `main` requires a pull request and one approval; PR #2 was approved and merged. |
+| No credentials committed; `.env` ignored | Tracked environment files are empty `.env.example` templates; local `.env` paths are ignored. A tracked-file scan found no high-confidence token patterns. |
+| GitHub Actions secrets and secret scanning | Not independently verified. Repository owner should confirm configured secret names (never values) and whether secret scanning/push protection is enabled. |
+| Docker build, runtime, and endpoints | Verified locally: multi-stage image, runtime user `appuser`, Compose service, `/health`, and Prometheus-formatted `/metrics`. |
+| Public GHCR image | Verified: `latest` and `f29b649` are public and both tags pull successfully. |
+| Automated image tagging/publishing | Pending Task 2.4; the current GHCR tags were published manually. |
 
 ## Repository layout
 
@@ -56,7 +68,7 @@ docker compose --env-file src/admin/.env up --build
 
 Compose publishes port 8080 by default. If it is occupied, set `HOST_PORT` to another available host port (for example, 8082) before running Compose. Never commit `.env` files.
 
-The public image is `ghcr.io/muhammad-roshaan-idrees/calnet-admin-devops`, tagged `latest` and `f29b649`.
+The public image is `ghcr.io/muhammad-roshaan-idrees/calnet-admin-devops`, tagged `latest` and `f29b649`. Both tags currently point to the same image digest. Automated image publishing is planned for Task 2.4.
 
 ### Deploy to Kubernetes
 
@@ -74,7 +86,7 @@ The container added in `feature/docker` serves the built site and two operationa
 | GET | `/health` | JSON with status and app version, used by Kubernetes probes and the live verification | Verified locally |
 | GET | `/metrics` | Prometheus text metrics for request totals and 5xx errors | Verified locally |
 
-## Architecture
+## Target architecture
 
 ```
 Developer ──PR──▶ GitHub (main, protected)
@@ -91,7 +103,7 @@ Developer ──PR──▶ GitHub (main, protected)
 Admin's browser ──▶ admin panel (Kubernetes) ──▶ Supabase (auth + database)
 ```
 
-The full diagram is added in `feature/docs`.
+Kubernetes, CI/CD, and monitoring are planned tasks, not deployed yet. A high-resolution version of this diagram remains a submission deliverable.
 
 ## Workflow
 
@@ -107,7 +119,7 @@ The full diagram is added in `feature/docs`.
 
 ## Secrets
 
-No keys are committed. `.env` files are git-ignored and only `.env.example` (with empty values) is in the repo. Supabase values and cluster access are stored as GitHub repository secrets; Kubernetes secret values are kept out of git.
+No credentials are intentionally committed. `.env` files are git-ignored; the tracked `.env.example` files contain empty placeholders. A local scan found no high-confidence token patterns in tracked files, but this does not replace GitHub secret scanning. GitHub Actions secret configuration and secret-scanning/push-protection settings still require confirmation by a repository administrator. Never put Supabase service-role keys or registry tokens in the frontend or Git.
 
 ## Screenshots for the report
 
@@ -134,6 +146,6 @@ Saved in `docs/screenshots/` as each task is finished:
 | Member | Responsibility |
 | --- | --- |
 | Muhammad Roshaan Idrees (lead) | Repository setup, Kubernetes, CI/CD pipeline and live verification, architecture diagram, documentation |
-| Haroon Abbas | Docker: multi-stage image, non-root runtime, docker-compose, `/health` and `/metrics` server, version display |
+| Haroon Abbas | Docker: multi-stage image, non-root runtime, Compose, `/health` and `/metrics` endpoints |
 | Muhammad Waqas | Observability: Prometheus, Loki + Promtail, Grafana dashboard, alert rule |
 -----------------------------------------------------------------------------------------
