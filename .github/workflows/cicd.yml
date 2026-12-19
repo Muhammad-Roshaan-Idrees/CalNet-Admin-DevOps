@@ -34,14 +34,10 @@ jobs:
             VITE_SUPABASE_URL=${{ secrets.VITE_SUPABASE_URL }}
             VITE_SUPABASE_ANON_KEY=${{ secrets.VITE_SUPABASE_ANON_KEY }}
 
-      - name: Install Trivy
-        run: |
-          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh \
-            | sh -s -- -b /usr/local/bin v0.70.0
-
       - name: Trivy scan
         run: |
-          trivy image ghcr.io/${{ github.repository }}:${{ github.sha }} \
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:0.69.1 image ghcr.io/${{ github.repository }}:${{ github.sha }} \
             --format table --exit-code 0 --severity CRITICAL,HIGH
 
   deploy:
