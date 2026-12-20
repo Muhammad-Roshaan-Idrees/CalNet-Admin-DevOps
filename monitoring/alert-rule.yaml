@@ -2,20 +2,23 @@ apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
   name: calnet-admin-alerts
-  namespace: observability
+  namespace: monitoring
   labels:
     release: prometheus
 spec:
   groups:
-    - name: calnet-admin
+    - name: calnet-admin.rules
       rules:
         - alert: High5xxErrorRate
-          expr: (rate(http_errors_total[2m]) / rate(http_requests_total[2m])) * 100 > 5
+          expr: |
+            (
+              rate(http_errors_total[2m])
+              /
+              rate(http_requests_total[2m])
+            ) * 100 > 5
           for: 2m
           labels:
             severity: warning
           annotations:
-            summary: CalNet Admin 5xx error rate is above 5%
-            description: The CalNet Admin 5xx error rate has exceeded 5% for more than 2 minutes.
-# The running Prometheus is the non-operator chart; the active alert rule comes
-# from monitoring/prometheus-values.yaml, not this PrometheusRule resource.
+            summary: "CalNet Admin 5xx error rate above 5%"
+            description: "5xx error rate has been > 5% for 2 minutes."
