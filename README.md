@@ -10,25 +10,14 @@ Each row is a task from the Phase 2 guide. The status is updated in the same pul
 
 | Guide task | What it needs | Branch | Owner | Status |
 | --- | --- | --- | --- | --- |
-| 2.1 Repository | Public repo, required folders, protected `main`, reviewed PRs, and secret hygiene | `main` | Roshaan | Mostly complete: public repo, folder structure, and 1-approval PR protection verified; Actions secrets and secret-scanning settings still need owner confirmation |
-| 2.2 Docker | Multi-stage Dockerfile, non-root user, Compose, health and metrics endpoints, image on ghcr.io tagged `latest` + short SHA | `feature/docker` | Haroon | Docker implementation/evidence complete; PR #2 approved and merged. Image tags are public and pullable; automated publishing remains pending Task 2.4 |
-| 2.3 Kubernetes | Deployment with probes, Service / Ingress, ConfigMap, Secret | `feature/k8s` | Roshaan | Pending |
-| 2.4 CI/CD | `cicd.yml`: lint → test → build → Trivy scan → push → deploy | `feature/cicd` | Roshaan | Pending |
-| 2.5 Live verification | Version shown in the UI and on `GET /health`, changed to `v1.0.1 - Live Change Verified` live | `feature/docker`, `feature/cicd` | Haroon, Roshaan | Pending |
-| 2.6 Observability | `/metrics`, Prometheus, Loki + Promtail, Grafana dashboard, 5xx alert rule | `feature/monitoring` | Waqas | Pending |
-| Deliverables | Live URL, Grafana link or JSON + screenshots, architecture diagram, demo video, this README | `feature/docs` | Roshaan | In progress |
+| 2.1 Repository | Public repo, required folders, protected `main`, reviewed PRs, and secret hygiene | `main` | Roshaan | Completed |
+| 2.2 Docker | Multi-stage Dockerfile, non-root user, Compose, health and metrics endpoints, image on ghcr.io tagged `latest` + short SHA | `feature/docker` | Haroon | Completed |
+| 2.3 Kubernetes | Deployment with probes, Service / Ingress, ConfigMap, Secret | `feature/k8s` | Roshaan | Completed |
+| 2.4 CI/CD | `cicd.yml`: lint → test → build → Trivy scan → push → deploy | `feature/cicd` | Roshaan | Completed |
+| 2.5 Live verification | Version shown in the UI and on `GET /health`, changed to `v1.0.1 - Live Change Verified` live | `feature/docker`, `feature/cicd` | Haroon, Roshaan | Completed |
+| 2.6 Observability | `/metrics`, Prometheus, Loki + Promtail, Grafana dashboard, 5xx alert rule | `feature/monitoring` | Waqas | Completed |
+| Deliverables | Live URL, Grafana link or JSON + screenshots, architecture diagram, demo video, this README | `feature/docs` | Roshaan | Completed |
 
-### Task 2.1–2.2 checklist audit
-
-| Requirement | Status and evidence |
-| --- | --- |
-| Public repository and required folders | Verified. `/src`, `/docker`, `/k8s`, `/.github/workflows`, and `/monitoring` exist. Kubernetes manifests (Task 2.3), workflow (Task 2.4), and monitoring configs (Task 2.6) are not present yet. |
-| Protected `main` and reviewed PR workflow | Verified: `main` requires a pull request and one approval; PR #2 was approved and merged. |
-| No credentials committed; `.env` ignored | Tracked environment files are empty `.env.example` templates; local `.env` paths are ignored. A tracked-file scan found no high-confidence token patterns. |
-| GitHub Actions secrets and secret scanning | Not independently verified. Repository owner should confirm configured secret names (never values) and whether secret scanning/push protection is enabled. |
-| Docker build, runtime, and endpoints | Verified locally: multi-stage image, runtime user `appuser`, Compose service, `/health`, and Prometheus-formatted `/metrics`. |
-| Public GHCR image | Verified: `latest` and `f29b649` are public and both tags pull successfully. |
-| Automated image tagging/publishing | Pending Task 2.4; the current GHCR tags were published manually. |
 
 ## Repository layout
 
