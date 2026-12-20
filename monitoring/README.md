@@ -1,5 +1,21 @@
-# Monitoring
+# Observability Stack
 
-Owner: Waqas (`feature/monitoring`).
+## Install on Docker Desktop Kubernetes
 
-Prometheus scrape config, Loki + Promtail, the Grafana dashboard JSON (request rate and P95/P99 latency, 5xx error rate, CPU and memory, Loki log panel) and the 5xx alert rule.
+```powershell
+kubectl create namespace monitoring
+
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo add grafana https://grafana.github.io/helm-charts
+helm repo update
+
+helm install prometheus prometheus-community/kube-prometheus-stack `
+  --namespace monitoring `
+  --set grafana.adminPassword=admin123
+
+helm install loki grafana/loki-stack `
+  --namespace monitoring `
+  -f monitoring/loki-values.yaml
+
+kubectl apply -f monitoring/servicemonitor.yaml
+kubectl apply -f monitoring/alert-rule.yaml
